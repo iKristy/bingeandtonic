@@ -15,7 +15,7 @@ export default function UpcomingEpisodes({ groups, isLoading, hasError, onRetry,
   return <div className="space-y-8">
     {isLoading && <p role="status" className="py-4 text-muted-foreground">Loading episode dates...</p>}
     {hasError && <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-      <p>Some episode dates couldn’t be loaded.</p><Button variant="outline" size="sm" onClick={onRetry}>Try again</Button>
+      <p>Some episode dates couldn’t be loaded.</p><Button variant="outline" size="md" onClick={onRetry}>Try again</Button>
     </div>}
     {!isLoading && !hasError && groups.length === 0 && <p className="py-12 text-center text-muted-foreground">No upcoming episode dates announced for your shows.</p>}
     {groups.map(([date, entries]) => <section key={date}>
