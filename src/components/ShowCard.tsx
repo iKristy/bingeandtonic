@@ -6,16 +6,19 @@ import { Card } from "@/components/ui/card";
 import { CalendarDays, Info } from "lucide-react";
 import { morphToDialog } from "@/lib/viewTransition";
 import { usePrefetchLatestEpisode } from "@/hooks/show/useLatestEpisode";
-import { getShowBadge } from "@/utils/showStatus";
+import { getShowBadge, isReadyToBinge } from "@/utils/showStatus";
+import { formatEpisodeDate } from "@/utils/episodeSchedule";
 
 interface ShowCardProps {
   show: Show;
   onViewDetails: (show: Show) => void;
+  finaleDate?: string;
 }
 
 const ShowCard: React.FC<ShowCardProps> = ({
   show,
-  onViewDetails
+  onViewDetails,
+  finaleDate,
 }) => {
   const isComplete = show.status === "complete" || show.releasedEpisodes >= show.totalEpisodes;
   const badge = getShowBadge(show);
@@ -52,6 +55,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
       <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4">
         <h3 className="line-clamp-1 text-base font-medium text-white sm:text-lg">{show.title}</h3>
         {show.seasonNumber && <p className="mt-1 text-xs font-normal text-white/70 sm:mt-2 sm:text-sm">Season {show.seasonNumber}</p>}
+        {!isReadyToBinge(show) && finaleDate && <p className="mt-1 text-xs text-foreground">Finale · {formatEpisodeDate(finaleDate)}</p>}
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/20 sm:mt-2 sm:h-2">
           <div className={`h-full ${isComplete ? "bg-primary" : "bg-orange-500"}`} style={{
           width: `${progressPercent}%`

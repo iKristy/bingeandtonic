@@ -1,0 +1,3 @@
+- [ ] Add My shows, Watched, and Upcoming tabs with dated episode rows.
+- [ ] Show known season finale dates for waiting shows.
+- [ ] Test scheduling rules and verify the visible experience.
