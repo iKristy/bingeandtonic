@@ -64,10 +64,10 @@ const Index: React.FC = () => {
             <p className="text-xl">Loading shows...</p>
           </div> : <>
             <Tabs defaultValue="my-shows">
-              <TabsList aria-label="Show views" className="mb-6 w-full justify-start sm:w-auto">
-                <TabsTrigger value="my-shows" className="flex-1 sm:flex-none">My shows</TabsTrigger>
-                <TabsTrigger value="watched" className="flex-1 sm:flex-none">Watched</TabsTrigger>
-                <TabsTrigger value="upcoming" className="flex-1 sm:flex-none">Upcoming</TabsTrigger>
+              <TabsList aria-label="Show views" className="mb-6 flex w-full">
+                <TabsTrigger value="my-shows" className="flex-1">My shows</TabsTrigger>
+                <TabsTrigger value="watched" className="flex-1">Watched</TabsTrigger>
+                <TabsTrigger value="upcoming" className="flex-1">Upcoming</TabsTrigger>
               </TabsList>
               <TabsContent value="my-shows"><ShowList shows={unwatchedShows} onViewDetails={handleViewDetails} finaleDates={schedule.finaleDates} /></TabsContent>
               <TabsContent value="watched"><ShowList shows={watchedShows} onViewDetails={handleViewDetails} finaleDates={schedule.finaleDates} /></TabsContent>
