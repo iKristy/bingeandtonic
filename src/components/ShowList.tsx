@@ -6,11 +6,13 @@ import ShowCard from "./ShowCard";
 interface ShowListProps {
   shows: Show[];
   onViewDetails: (show: Show) => void;
+  finaleDates?: Map<string, string | undefined>;
 }
 
 const ShowList: React.FC<ShowListProps> = ({
   shows,
   onViewDetails,
+  finaleDates,
 }) => {
   if (shows.length === 0) {
     return (
@@ -28,6 +30,7 @@ const ShowList: React.FC<ShowListProps> = ({
           key={show.id}
           show={show}
           onViewDetails={onViewDetails}
+          finaleDate={finaleDates?.get(show.id)}
         />
       ))}
     </div>

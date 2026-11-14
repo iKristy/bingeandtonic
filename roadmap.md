@@ -1,0 +1,4 @@
+- [x] Add My shows, Watched, and Upcoming tabs with dated episode rows.
+- [x] Show known season finale dates for waiting shows.
+- [x] Test scheduling rules and verify desktop/mobile interactions with fixture dates; live TMDb season retrieval verified.
+- [ ] Verify with the user's signed-in library — authenticated checks are unavailable for this external Supabase project.

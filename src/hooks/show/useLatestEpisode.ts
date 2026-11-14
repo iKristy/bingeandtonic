@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { LatestEpisode } from "@/types/Show";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchSeasonEpisodes, seasonEpisodeQueryKey, EPISODE_STALE_TIME } from "@/services/episodeSchedule";
+import type { QueryClient } from "@tanstack/react-query";
 
 export const latestEpisodeQueryKey = (
   tmdbId: number | undefined,
@@ -9,25 +10,18 @@ export const latestEpisodeQueryKey = (
 
 async function fetchLatestEpisode(
   tmdbId: number,
-  seasonNumber: number
+  seasonNumber: number,
+  queryClient: QueryClient
 ): Promise<LatestEpisode | null> {
-  const { data, error: functionError } = await supabase.functions.invoke("tmdb", {
-    body: {
-      action: "season",
-      path: `/tv/${tmdbId}/season/${seasonNumber}?language=en-US`,
-    },
+  const episodes = await queryClient.fetchQuery({
+    queryKey: seasonEpisodeQueryKey(tmdbId, seasonNumber),
+    queryFn: () => fetchSeasonEpisodes(tmdbId, seasonNumber),
+    staleTime: EPISODE_STALE_TIME,
   });
-
-  if (functionError) {
-    throw new Error(`Failed to fetch season details: ${functionError.message}`);
-  }
-  if (!data) {
-    throw new Error("No data returned from TMDB API");
-  }
 
   const today = new Date();
   const airedEpisodes =
-    data.episodes?.filter((episode: any) => {
+    episodes.filter((episode) => {
       if (!episode.air_date) return false;
       return new Date(episode.air_date) <= today;
     }) || [];
@@ -36,7 +30,7 @@ async function fetchLatestEpisode(
     return null;
   }
 
-  const latest = airedEpisodes.reduce((prev: any, current: any) =>
+  const latest = airedEpisodes.reduce((prev, current) =>
     current.episode_number > prev.episode_number ? current : prev
   );
 
@@ -57,13 +51,14 @@ export function useLatestEpisode(
   tmdbId: number | undefined,
   seasonNumber: number | undefined
 ) {
+  const queryClient = useQueryClient();
   const {
     data,
     isLoading,
     error,
   } = useQuery({
     queryKey: latestEpisodeQueryKey(tmdbId, seasonNumber),
-    queryFn: () => fetchLatestEpisode(tmdbId as number, seasonNumber as number),
+    queryFn: () => fetchLatestEpisode(tmdbId as number, seasonNumber as number, queryClient),
     enabled: !!tmdbId && !!seasonNumber,
     staleTime: STALE_TIME,
     gcTime: GC_TIME,
@@ -87,7 +82,7 @@ export function usePrefetchLatestEpisode() {
     if (!tmdbId || !seasonNumber) return;
     queryClient.prefetchQuery({
       queryKey: latestEpisodeQueryKey(tmdbId, seasonNumber),
-      queryFn: () => fetchLatestEpisode(tmdbId, seasonNumber),
+      queryFn: () => fetchLatestEpisode(tmdbId, seasonNumber, queryClient),
       staleTime: STALE_TIME,
       gcTime: GC_TIME,
     });

@@ -126,7 +126,7 @@ serve(async (req) => {
     
     // For search results, further sort by popularity if needed
     if (body.action === 'search' && data.results && Array.isArray(data.results)) {
-      data.results = data.results.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+      data.results = data.results.sort((a: { popularity?: number }, b: { popularity?: number }) => (b.popularity || 0) - (a.popularity || 0));
       console.log('Search results sorted by popularity');
     }
 
