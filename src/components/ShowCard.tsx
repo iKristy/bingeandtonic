@@ -39,7 +39,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
       openDetails(e.currentTarget);
     }
   };
-  return <Card data-show-card={show.id} className={`group relative aspect-[2/3] w-full overflow-hidden transition-all hover:shadow-xl hover:border-gray-700 cursor-pointer ${show.watched ? 'opacity-50' : ''}`} onClick={handleCardClick} onKeyDown={handleCardKeyDown} onMouseEnter={prefetch} onFocus={prefetch} role="button" tabIndex={0} aria-label={`View details for ${show.title}`}>
+  return <Card data-show-card={show.id} className="group relative aspect-[2/3] w-full cursor-pointer overflow-hidden transition-all hover:border-gray-700 hover:shadow-xl" onClick={handleCardClick} onKeyDown={handleCardKeyDown} onMouseEnter={prefetch} onFocus={prefetch} role="button" tabIndex={0} aria-label={`View details for ${show.title}`}>
       <img src={show.imageUrl || "/placeholder.svg"} alt={show.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
       <Badge variant={badge.variant} className="absolute top-1.5 right-1.5 z-10 max-w-[calc(100%-0.75rem)] truncate text-[10px] sm:top-2 sm:right-2 sm:max-w-none sm:text-xs">
         {badge.label}
