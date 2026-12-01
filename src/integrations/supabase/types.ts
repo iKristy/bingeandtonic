@@ -30,6 +30,7 @@ export type Database = {
           total_episodes: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: number
@@ -72,6 +73,7 @@ export type Database = {
           user_id: string
           watched: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -115,6 +117,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_episodes?: number | null
